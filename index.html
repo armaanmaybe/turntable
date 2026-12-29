@@ -34,7 +34,7 @@
   "description": "Turntable app for Mac — a vinyl player Mac room and Spotify desktop wallpaper with synced lyrics, a spinning record and an album shelf. Works with Spotify & Apple Music.",
   "applicationCategory": "MultimediaApplication",
   "operatingSystem": "macOS 14 or later",
-  "softwareVersion": "1.0.2",
+  "softwareVersion": "1.0.3",
   "image": "https://armaanmaybe.github.io/turntable/assets/armaan-clip.jpg",
   "screenshot": "https://armaanmaybe.github.io/turntable/assets/armaan-clip.jpg",
   "author": { "@type": "Person", "name": "Armaan Arora" },
@@ -43,10 +43,13 @@
     "Vinyl player for Mac that works with Spotify and Apple Music",
     "Synced lyrics on the wall with custom fonts, size, colour and animation",
     "Drag the record to scrub, drop the needle pin anywhere to seek",
-    "Album shelf under the table and a stack of past sleeves",
+    "Listening Room in soft morning light and After Hours dark and lamp-lit",
+    "Album shelf that stays full between sessions and a stack that clears each session",
     "Mood Light that follows the album cover",
-    "Clickable lamp, working volume knob and vinyl crackle",
-    "Hide Desktop Icons while Turntable runs",
+    "Clickable lamp, working volume knob and optional vinyl crackle",
+    "Hide Desktop Icons toggle while Turntable runs",
+    "In-app update checker that flags a newer version on launch",
+    "52-second how-to-download-and-install tutorial video on this page",
     "No account and no tracking"
   ]
 }
@@ -74,7 +77,7 @@
     {
       "@type": "Question",
       "name": "Does it collect my data?",
-      "acceptedAnswer": { "@type": "Answer", "text": "No. There's no account, no analytics, and no tracking. Turntable reads the currently playing track on your own Mac to draw the scene, and your shelf and stack are stored locally. The one exception: on launch it checks for a newer version, so it can tell you when an update is ready." }
+      "acceptedAnswer": { "@type": "Answer", "text": "No. There's no account, no analytics, and no tracking. Turntable reads the currently playing track on your own Mac to draw the scene, and your shelf is stored locally. The one exception: on launch it checks for a newer version, so it can tell you when an update is ready." }
     },
     {
       "@type": "Question",
@@ -810,12 +813,13 @@
   .feature:hover{background:#0e1712}
   .feature:nth-child(1){grid-column:span 2}
   .feature:nth-child(4){grid-column:span 2}
-  .feature:nth-child(8){grid-column:span 3}
+  .feature:nth-child(8){grid-column:span 2}
+  .feature:nth-child(11){grid-column:span 2}
   .feature .no{font-family:var(--mono);color:var(--signal);font-size:12px}
   .feature h3{font-family:var(--sans);font-weight:800;text-transform:lowercase;letter-spacing:-.02em;
     font-size:clamp(21px,2.2vw,27px);margin:16px 0 0;line-height:1.12}
   .feature p{margin-top:12px;font-size:15px}
-  .feature:nth-child(1) p,.feature:nth-child(4) p,.feature:nth-child(8) p{max-width:62ch}
+  .feature:nth-child(1) p,.feature:nth-child(4) p,.feature:nth-child(8) p,.feature:nth-child(11) p{max-width:62ch}
 
   /* install: ruled timeline, no cards */
   .steps{gap:0;margin-top:44px;border-top:1px solid var(--line)}
@@ -879,7 +883,7 @@
     .scenes{grid-template-columns:1fr}
     .scene-card + .scene-card{border-left:0;border-top:1px solid var(--line)}
     .features{grid-template-columns:1fr}
-    .feature:nth-child(1),.feature:nth-child(4),.feature:nth-child(8){grid-column:span 1}
+    .feature:nth-child(1),.feature:nth-child(4),.feature:nth-child(8),.feature:nth-child(11){grid-column:span 1}
     .steps{grid-template-columns:1fr}
     .step{padding:24px 0 4px}
     .step + .step{border-left:0;padding-left:0}
@@ -1125,7 +1129,7 @@
               <button type="button" data-room="day" aria-pressed="false">Listening Room</button>
               <button type="button" data-room="night" aria-pressed="true">After Hours</button>
             </div>
-            <p class="set-note">Listening Room is bright daylight — pale wall, dark lyrics. After Hours is the dark room where the lamp does the lighting.</p>
+            <p class="set-note">Listening Room is soft morning light — a warm, realistic glow with dark lyrics. After Hours is the dark room where the lamp does the lighting.</p>
           </div>
           <div class="set-item">
             <span class="set-label" id="moodLabel">Mood Light</span>
@@ -1201,7 +1205,7 @@
               <button type="button" class="toggle-btn" id="clearShelfBtn">Clear Shelf</button>
               <button type="button" class="toggle-btn" id="clearStackBtn">Clear Stack</button>
             </div>
-            <p class="set-note">The app remembers your shelf between launches — one sleeve per album.</p>
+            <p class="set-note">The shelf stays full between launches — one sleeve per album. The stack clears each session.</p>
           </div>
         </div>
       </div>
@@ -1223,11 +1227,11 @@
         <p class="eyebrow">[ 01 — rooms ]</p>
         <h2 id="scenes-heading">Day shift. <em>Night shift.</em></h2>
         <p class="sec-sub">One table, one shelf, one stack — but two very different rooms. Listening Room
-          is bright daylight; After Hours is dark and lamp-lit. Flip between them in Settings whenever the day turns.</p>
+          is soft morning light; After Hours is dark and lamp-lit. Flip between them in Settings whenever the day turns.</p>
       </div>
       <div class="scenes two">
         <article class="scene-card" data-card="day">
-          <div class="view" role="img" aria-label="The Listening Room in Turntable for Mac: a bright daytime room with dark lyrics on a pale wall, the album sleeve standing beside the cream turntable, an unlit-looking lamp, and the shelf of album spines under the table." style="background:linear-gradient(180deg,#f2e2c0,#d3b98c);--accent:#e8a94e">
+          <div class="view" role="img" aria-label="The Listening Room in Turntable for Mac: a room in soft morning light with dark lyrics on a pale wall, the album sleeve standing beside the cream turntable, an unlit-looking lamp, and the shelf of album spines under the table." style="background:linear-gradient(180deg,#f2e2c0,#d3b98c);--accent:#e8a94e">
             <div class="mini-lyric">“morning in the green room”<span>“coffee cooling by the leaves”</span></div>
             <div class="mini-sleeve" style="background:linear-gradient(155deg,#6d8560,#37492f)"></div>
             <div class="mini-deck"></div>
@@ -1236,8 +1240,8 @@
           </div>
           <div class="meta">
             <h3>Listening Room</h3>
-            <p>The daytime version — a pale, sunlit wall with dark lyrics, light wood, and the lamp
-              switched down to just company. Shelf spines read clearly under the table.</p>
+            <p>The morning version — soft, realistic morning light with a warm glow, dark lyrics, light wood,
+              and the lamp switched down to just company. Shelf spines read clearly under the table.</p>
             <button type="button" class="btn btn-ghost btn-sm try-btn" data-room="day">Try it in the room above</button>
           </div>
         </article>
@@ -1278,21 +1282,31 @@
         </article>
         <article class="feature">
           <span class="no">02</span>
-          <h3>The shelf under the table</h3>
-          <p>Finished albums stand under the raised table as thin spines, like books — one sleeve per album,
-            title running up each spine. Hover and they ripple with the title floating above; pull one out
-            and it opens to the full cover as the disc rises. The shelf is remembered between launches,
-            with a Clear Shelf button when you want a fresh start.</p>
+          <h3>Soft morning, or after hours</h3>
+          <p>Two rooms that actually look different. <b>Listening Room</b> is soft, realistic morning light —
+            a warm glow, dark lyrics, light wood, and the lamp down to just company. <b>After Hours</b> is
+            dark and lamp-lit, with the Mood Light and wall lyrics doing the glowing. Flip between them in
+            Settings whenever the day turns.</p>
         </article>
         <article class="feature">
           <span class="no">03</span>
-          <h3>Drop it on the stack — it sleeves itself</h3>
-          <p>The album playing stands beside the deck; the ones before it lie in a flat pile on the table.
-            Drag the record onto the pile and it slides into its sleeve and joins the stack on its own.
-            Clear Stack empties it whenever the evening calls for it.</p>
+          <h3>The shelf stays full</h3>
+          <p>Finished albums stand under the raised table as thin spines, like books — one sleeve per album,
+            title running up each spine. Hover and they ripple with the title floating above; pull one out
+            and it opens to the full cover as the disc rises. The shelf is remembered between launches, so
+            it stays full session after session — with a Clear Shelf button when you want a fresh start.</p>
         </article>
         <article class="feature">
           <span class="no">04</span>
+          <h3>The stack clears each session</h3>
+          <p>The album playing stands beside the deck; the ones before it lie in a flat pile on the table.
+            Drag the record onto the pile and it slides into its sleeve and joins the stack on its own.
+            The stack clears after every session, so each launch starts with a fresh pile instead of
+            yesterday's leftovers — while the shelf underneath stays full. Clear Stack empties it sooner
+            whenever the evening calls for it.</p>
+        </article>
+        <article class="feature">
+          <span class="no">05</span>
           <h3>Mood Light</h3>
           <p>The wall takes the album's colour — Sync with Album is the default, so a deep blue record cools
             the room and a warm one glows amber. Prefer your own? Switch Mood Light to Custom Colour and
@@ -1300,32 +1314,25 @@
             for late nights, or up to 150% when you want the colour to fill the room.</p>
         </article>
         <article class="feature">
-          <span class="no">05</span>
+          <span class="no">06</span>
           <h3>Lyrics on the wall, your way</h3>
           <p>Synced lines land on the wall in big type, the next line waiting faded beneath. Choose how they
             arrive — Word Reveal, Fade, Slide, Typewriter, Blur In, or None — set them in any font on your
             Mac, size the text from a whisper to wall-filling, and colour them to match the room.</p>
         </article>
         <article class="feature">
-          <span class="no">06</span>
+          <span class="no">07</span>
           <h3>The lamp is a real switch</h3>
           <p>The dome lamp has a real glowing bulb with a filament inside. Click it to switch it off or on,
             and set its brightness in Settings — the light falls across the table the way lamplight does.
             The framed picture on the wall changes too: click it and pick another.</p>
         </article>
         <article class="feature">
-          <span class="no">07</span>
-          <h3>A knob that turns, crackle that plays</h3>
-          <p>There's a working volume knob on the deck — turn it and your music follows. And if you want the
-            full ritual, switch on vinyl crackle: a soft surface-noise bed that plays while the record spins.</p>
-        </article>
-        <article class="feature">
           <span class="no">08</span>
-          <h3>Both services. No account. Ever.</h3>
-          <p>Every feature works the same with Spotify and Apple Music — scrubbing, the pin, the shelf, all of
-            it. Turntable lives in your menu bar, reads what's playing on your Mac, and paints the room.
-            Nothing about your listening is collected, and there's no login — ever. On launch, it checks
-            whether a newer version is available.</p>
+          <h3>A knob that turns, crackle if you want it</h3>
+          <p>There's a working volume knob on the deck — turn it and your music follows. Vinyl crackle is
+            optional: switch it on in Settings for a soft surface-noise bed while the record spins, or
+            leave it off for clean playback. Your call, every session.</p>
         </article>
         <article class="feature">
           <span class="no">09</span>
@@ -1333,6 +1340,22 @@
           <p>Want the room to have the desktop to itself? Flip on <b>Hide Desktop Icons</b> in Settings and
             everything on your desktop hides while Turntable runs — then comes back when you quit.
             Prefer your files where they are? Leave it off and nothing moves.</p>
+        </article>
+        <article class="feature">
+          <span class="no">10</span>
+          <h3>Both services, update checker, no account</h3>
+          <p>Every feature works the same with Spotify and Apple Music — scrubbing, the pin, the shelf, all of
+            it. Turntable lives in your menu bar, reads what's playing on your Mac, and paints the room.
+            Nothing about your listening is collected, and there's no login — ever. The in-app update
+            checker looks on launch and tells you when a newer version is ready, so you never miss one.</p>
+        </article>
+        <article class="feature">
+          <span class="no">11</span>
+          <h3>Watch how to download &amp; install</h3>
+          <p>New here? There's a 52-second tutorial video in the install section below that walks the whole
+            thing step by step — Download, enter your code, drag Turntable to Applications, right-click
+            → Open the first time, then activate. <a href="#how">Watch it before you start</a> and you'll
+            be listening in about a minute.</p>
         </article>
       </div>
     </div>
@@ -1434,7 +1457,7 @@
         <details>
           <summary>Does it collect my data?<span class="plus" aria-hidden="true">+</span></summary>
           <div class="answer">No. There's <b>no account, no analytics, and no tracking</b>. Turntable reads the
-            currently playing track on your own Mac to draw the scene, and your shelf and stack are stored
+            currently playing track on your own Mac to draw the scene, and your shelf is stored
             locally. The one exception: <b>on launch it checks for a newer version</b>, so it can tell you
             when an update is ready.</div>
         </details>
@@ -1445,16 +1468,17 @@
         </details>
       </div>
 
-      <aside class="whats-new" aria-label="What's new in Turntable version 1.0.2">
+      <aside class="whats-new" aria-label="What's new in Turntable version 1.0.3">
         <div>
           <p class="eyebrow">[ what's new ]</p>
-          <h3>version 1.0.2</h3>
+          <h3>version 1.0.3</h3>
         </div>
         <div class="whats-new-body">
-          <p><b>Listening Room and After Hours actually look different now.</b> Listening Room is bright
-            daylight — a pale wall, dark lyrics, light wood, and the lamp turned down to company.
-            After Hours stays the dark, lamp-lit room it always was. Pick the mood you're in and
-            the room actually matches it.</p>
+          <p><b>Listening Room is soft morning light now.</b> The washed-out look with the hard stripes is
+            gone — in its place, a warm, realistic morning glow, a proper black disc, and the framed
+            picture actually visible on the wall. After Hours stays the dark, lamp-lit room it always
+            was, so the two rooms finally feel like different times of day. Pick the mood you're in and
+            the room matches it.</p>
           <p>The <b>turntable size button is gone</b> — the deck sits at the size it was designed for.
             One less setting to fiddle with, and the room always looks the way it should.</p>
           <p>The <b>stack now clears each session</b>, so every launch starts with a fresh pile on the
@@ -1462,6 +1486,11 @@
             you've filed there is still standing, ready to pull out and play.</p>
           <p><b>Vinyl crackle stays, as an option.</b> Turn it on in Settings for that soft surface
             noise while the record spins, or leave it off for clean playback — your call.</p>
+          <p><b>Hide Desktop Icons</b> gives the room the desktop to itself while Turntable runs, and
+            your icons come back when you quit. And the <b>in-app update checker</b> flags a newer
+            version on launch, so you'll know the moment one like this is ready.</p>
+          <p>New to Turntable? The <b>how-to-download tutorial video</b> in the install section above
+            walks through the whole setup in 52 seconds, code to activation.</p>
           <p class="whats-new-how"><span>Already have it?</span>Re-download with your same code and drag the
             new app over the old one — your activation, settings, and shelf are kept.</p>
         </div>
@@ -2266,7 +2295,7 @@
     document.querySelectorAll('[data-card]').forEach(function(c){
       c.classList.toggle('active',c.getAttribute('data-card')===mode);
     });
-    if(announce) showToast(day?'Listening Room — bright daylight':'After Hours — dark and lamp-lit');
+    if(announce) showToast(day?'Listening Room — soft morning light':'After Hours — dark and lamp-lit');
   }
   document.querySelectorAll('[data-room]').forEach(function(b){
     b.addEventListener('click',function(){
