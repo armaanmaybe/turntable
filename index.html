@@ -742,6 +742,20 @@
   .soon .dot{background:var(--signal-ink)}
   .req{color:rgba(22,33,10,.68)}
 
+  /* what's new: ruled latest-version note above the download band */
+  .whats-new{display:grid;grid-template-columns:240px 1fr;gap:20px clamp(28px,4vw,56px);
+    margin-top:52px;padding:30px 2px 32px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .whats-new h3{font-family:var(--sans);font-weight:800;text-transform:lowercase;letter-spacing:-.02em;
+    font-size:28px;line-height:1.05;margin:12px 0 0}
+  .whats-new-body p{color:var(--muted);line-height:1.7;font-size:15.5px;margin:0;max-width:68ch}
+  .whats-new-body p + p{margin-top:12px}
+  .whats-new-body b{color:var(--ink)}
+  .whats-new-how span{font-family:var(--mono);font-size:11.5px;text-transform:uppercase;
+    letter-spacing:.08em;color:var(--signal);margin-right:10px;white-space:nowrap}
+  .whats-new + .download{margin-top:28px}
+  @media(max-width:680px){.whats-new{grid-template-columns:1fr;gap:14px;margin-top:44px}
+    .whats-new-how span{display:block;margin:0 0 6px}}
+
   /* footer: wordmark across the bottom */
   footer{border-top:1px solid var(--line);padding-bottom:0;overflow:hidden}
   .foot-brand{font-family:var(--sans);font-weight:800;text-transform:lowercase;letter-spacing:-.02em;font-size:22px}
@@ -1192,7 +1206,15 @@
           <h3>Both services. No account. Ever.</h3>
           <p>Every feature works the same with Spotify and Apple Music — scrubbing, the pin, the shelf, all of
             it. Turntable lives in your menu bar, reads what's playing on your Mac, and paints the room.
-            Nothing is collected, nothing is sent anywhere, and there's no login — ever.</p>
+            Nothing about your listening is collected, and there's no login — ever. On launch, it checks
+            whether a newer version is available.</p>
+        </article>
+        <article class="feature">
+          <span class="no">09</span>
+          <h3>Hide Desktop Icons</h3>
+          <p>Want the room to have the desktop to itself? Flip on <b>Hide Desktop Icons</b> in Settings and
+            everything on your desktop hides while Turntable runs — then comes back when you quit.
+            Prefer your files where they are? Leave it off and nothing moves.</p>
         </article>
       </div>
     </div>
@@ -1284,7 +1306,8 @@
           <summary>Does it collect my data?<span class="plus" aria-hidden="true">+</span></summary>
           <div class="answer">No. There's <b>no account, no analytics, and no tracking</b>. Turntable reads the
             currently playing track on your own Mac to draw the scene, and your shelf and stack are stored
-            locally. Nothing leaves your machine.</div>
+            locally. The one exception: <b>on launch it checks for a newer version</b>, so it can tell you
+            when an update is ready.</div>
         </details>
         <details>
           <summary>Is there a Windows version?<span class="plus" aria-hidden="true">+</span></summary>
@@ -1292,6 +1315,21 @@
             Windows build is ready, it'll appear right here.</div>
         </details>
       </div>
+
+      <aside class="whats-new" aria-label="What's new in Turntable version 1.0.1">
+        <div>
+          <p class="eyebrow">[ what's new ]</p>
+          <h3>version 1.0.1</h3>
+        </div>
+        <div class="whats-new-body">
+          <p><b>Clear Stack is fixed</b> — it clears the pile on the table only. Your shelf stays put.</p>
+          <p>Turntable now <b>checks for updates on launch</b> and lets you know when a newer version is ready.</p>
+          <p>Playing a record from the shelf <b>no longer brings Spotify to the front</b> — it stays in the background while the room plays.</p>
+          <p>New in Settings: <b>Hide Desktop Icons</b>. Turn it on and your desktop stuff disappears while Turntable runs, then comes back when you quit. Leave it off and everything stays where it is.</p>
+          <p class="whats-new-how"><span>Already have it?</span>Re-download with your same code and drag the
+            new app over the old one — your activation, settings, and shelf are kept.</p>
+        </div>
+      </aside>
 
       <div class="download" id="download">
         <h2>Take the room home.</h2>
