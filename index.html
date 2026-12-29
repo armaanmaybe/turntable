@@ -34,7 +34,7 @@
   "description": "Turntable app for Mac — a vinyl player Mac room and Spotify desktop wallpaper with synced lyrics, a spinning record and an album shelf. Works with Spotify & Apple Music.",
   "applicationCategory": "MultimediaApplication",
   "operatingSystem": "macOS 14 or later",
-  "softwareVersion": "1.0.1",
+  "softwareVersion": "1.0.2",
   "image": "https://armaanmaybe.github.io/turntable/assets/armaan-clip.jpg",
   "screenshot": "https://armaanmaybe.github.io/turntable/assets/armaan-clip.jpg",
   "author": { "@type": "Person", "name": "Armaan Arora" },
@@ -467,9 +467,37 @@
   .scene{aspect-ratio:16/10.7;min-height:540px;--lampB:.85;--lyricScale:1}
   .scene::before{opacity:calc(.25 + var(--lampB)*.75)}
   .room-light{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity 1.2s ease;
-    background:linear-gradient(180deg,rgba(255,238,200,.34),rgba(255,226,178,.13) 55%,rgba(255,214,160,.05))}
+    background:radial-gradient(70% 90% at 12% 0%,rgba(255,252,238,.55),transparent 60%),
+               linear-gradient(180deg,rgba(255,244,214,.30),rgba(255,232,190,.10) 55%,rgba(255,220,170,.04))}
   .scene.day .room-light{opacity:1}
-  .scene.day::before{opacity:.35}
+  /* Listening Room is daylight: pale wall (applyWall mixes it), dark lyrics,
+     light wood, a dim lamp, and barely any vignette. After Hours keeps the
+     dark wall, cream lyrics and lamp glow. */
+  .scene.day::before{opacity:.18}
+  .scene.day::after{background:radial-gradient(125% 95% at 50% 32%,transparent 62%,rgba(96,68,34,.20) 100%)}
+  .scene.day .wall-lyrics .line{color:#2e2114;text-shadow:0 1px 18px rgba(255,250,235,.65)}
+  .scene.day .wall-lyrics .next{color:rgba(46,33,20,.48);text-shadow:none}
+  .scene.day .frame{border-color:#8a6f4d}
+  .scene.day .desk{background:linear-gradient(180deg,#a87f52,#7d5a36 55%,#5d4125);
+    box-shadow:0 14px 26px rgba(96,68,34,.35),inset 0 1px 0 rgba(255,244,214,.6)}
+  .scene.day .under-table{background:linear-gradient(180deg,rgba(122,90,54,.35),rgba(96,68,34,.55));
+    border-left-color:#8a6a42;border-right-color:#8a6a42;box-shadow:inset 0 18px 28px rgba(96,68,34,.35)}
+  .scene.day .shelf-label{color:rgba(46,33,20,.55)}
+  .scene.day .shelf-empty{color:rgba(46,33,20,.55)}
+  .scene.day .shelf-board{background:linear-gradient(180deg,#9a7448,#6e4f2c)}
+  .scene.day .lamp .glow{opacity:calc(var(--lampB)*.22)}
+  .scene.day .lamp .dome{filter:brightness(calc(.78 + var(--lampB)*.22)) saturate(.72);
+    box-shadow:0 0 18px rgba(242,185,94,.28),inset 0 -10px 20px rgba(120,66,8,.32),inset 0 6px 14px rgba(255,255,255,.4)}
+  .scene.day .nowbar{background:rgba(255,250,238,.74);border-color:rgba(96,68,34,.22);color:#2e2114}
+  .scene.day .nowbar .a{color:rgba(46,33,20,.62)}
+  .scene.day .prog-bar{background:rgba(46,33,20,.20)}
+  .scene.day .prog-time{color:rgba(46,33,20,.62)}
+  /* room cards match: pale day card, near-black night card */
+  .scene-card[data-card="day"] .view .mini-lyric{color:#2e2114;text-shadow:none}
+  .scene-card[data-card="day"] .view .mini-lyric span{color:rgba(46,33,20,.5)}
+  .scene-card[data-card="day"] .view .mini-lamp{filter:saturate(.55) brightness(.94);
+    box-shadow:0 0 10px rgba(242,185,94,.3)}
+  .scene-card[data-card="day"] .view::after{background:radial-gradient(120% 95% at 50% 32%,transparent 62%,rgba(96,68,34,.22))}
   .wall-lyrics{top:5.5%;max-width:54%}
   .wall-lyrics .line{font-size:calc(clamp(26px,3.9vw,50px) * var(--lyricScale,1));transition:font-size .25s ease}
   .wall-lyrics .next{font-size:calc(clamp(17px,2.5vw,31px) * var(--lyricScale,1));transition:font-size .25s ease,opacity .65s ease}
@@ -1084,7 +1112,7 @@
               <button type="button" data-room="day" aria-pressed="false">Listening Room</button>
               <button type="button" data-room="night" aria-pressed="true">After Hours</button>
             </div>
-            <p class="set-note">Daytime-bright, or the dark room where the lamp does the lighting.</p>
+            <p class="set-note">Listening Room is bright daylight — pale wall, dark lyrics. After Hours is the dark room where the lamp does the lighting.</p>
           </div>
           <div class="set-item">
             <span class="set-label" id="moodLabel">Mood Light</span>
@@ -1181,12 +1209,12 @@
       <div class="sec-head center">
         <p class="eyebrow">[ 01 — rooms ]</p>
         <h2 id="scenes-heading">Day shift. <em>Night shift.</em></h2>
-        <p class="sec-sub">One table, one shelf, one stack — the light is the only thing that changes.
-          Flip between them in Settings whenever the day turns.</p>
+        <p class="sec-sub">One table, one shelf, one stack — but two very different rooms. Listening Room
+          is bright daylight; After Hours is dark and lamp-lit. Flip between them in Settings whenever the day turns.</p>
       </div>
       <div class="scenes two">
         <article class="scene-card" data-card="day">
-          <div class="view" role="img" aria-label="The Listening Room in Turntable for Mac: a bright daytime room with lyrics on the wall, the album sleeve standing beside the cream turntable, a glowing lamp, and the shelf of album spines under the table." style="background:linear-gradient(180deg,#8a6f4d,#4a3823);--accent:#e8a94e">
+          <div class="view" role="img" aria-label="The Listening Room in Turntable for Mac: a bright daytime room with dark lyrics on a pale wall, the album sleeve standing beside the cream turntable, an unlit-looking lamp, and the shelf of album spines under the table." style="background:linear-gradient(180deg,#f2e2c0,#d3b98c);--accent:#e8a94e">
             <div class="mini-lyric">“morning in the green room”<span>“coffee cooling by the leaves”</span></div>
             <div class="mini-sleeve" style="background:linear-gradient(155deg,#6d8560,#37492f)"></div>
             <div class="mini-deck"></div>
@@ -1195,13 +1223,13 @@
           </div>
           <div class="meta">
             <h3>Listening Room</h3>
-            <p>The daytime version — a brighter room where the lamp is just company and the shelf spines
-              read clearly under the table.</p>
+            <p>The daytime version — a pale, sunlit wall with dark lyrics, light wood, and the lamp
+              switched down to just company. Shelf spines read clearly under the table.</p>
             <button type="button" class="btn btn-ghost btn-sm try-btn" data-room="day">Try it in the room above</button>
           </div>
         </article>
         <article class="scene-card active" data-card="night">
-          <div class="view" role="img" aria-label="After Hours in Turntable for Mac: a dark lamp-lit room with synced lyrics on the wall, the album sleeve standing beside the cream turntable, a glowing dome lamp, and the shelf of album spines under the table." style="background:linear-gradient(180deg,#3d2718,#1d120b);--accent:#e8a94e">
+          <div class="view" role="img" aria-label="After Hours in Turntable for Mac: a dark lamp-lit room with synced lyrics on the wall, the album sleeve standing beside the cream turntable, a glowing dome lamp, and the shelf of album spines under the table." style="background:linear-gradient(180deg,#2c1a0e,#110a05);--accent:#e8a94e">
             <div class="mini-lyric">“we kept the porch light burning low”<span>“and the record knew the way home”</span></div>
             <div class="mini-sleeve" style="background:linear-gradient(155deg,#c97b3d,#6e3a1c)"></div>
             <div class="mini-deck"></div>
@@ -1361,9 +1389,10 @@
         </details>
         <details>
           <summary>Does it remember my shelf?<span class="plus" aria-hidden="true">+</span></summary>
-          <div class="answer">It does. The spines under the table and the stack on it are <b>kept on your own Mac
-            between launches</b>, one sleeve per album. Want a clean slate? <b>Clear Shelf</b> and
-            <b>Clear Stack</b> are right there in Settings.</div>
+          <div class="answer">It does. The spines under the table are <b>kept on your own Mac
+            between launches</b>, one sleeve per album — your shelf stays full. The stack on the table
+            is per-session: it <b>clears each time you launch</b>, so the pile starts fresh. Want a
+            clean slate sooner? <b>Clear Shelf</b> and <b>Clear Stack</b> are right there in Settings.</div>
         </details>
         <details>
           <summary>Can I change how the lyrics look?<span class="plus" aria-hidden="true">+</span></summary>
@@ -1393,16 +1422,18 @@
         </details>
       </div>
 
-      <aside class="whats-new" aria-label="What's new in Turntable version 1.0.1">
+      <aside class="whats-new" aria-label="What's new in Turntable version 1.0.2">
         <div>
           <p class="eyebrow">[ what's new ]</p>
-          <h3>version 1.0.1</h3>
+          <h3>version 1.0.2</h3>
         </div>
         <div class="whats-new-body">
-          <p><b>Clear Stack is fixed</b> — it clears the pile on the table only. Your shelf stays put.</p>
-          <p>Turntable now <b>checks for updates on launch</b> and lets you know when a newer version is ready.</p>
-          <p>Playing a record from the shelf <b>no longer brings Spotify to the front</b> — it stays in the background while the room plays.</p>
-          <p>New in Settings: <b>Hide Desktop Icons</b>. Turn it on and your desktop stuff disappears while Turntable runs, then comes back when you quit. Leave it off and everything stays where it is.</p>
+          <p><b>Listening Room and After Hours actually look different now.</b> Listening Room is bright
+            daylight — a pale wall, dark lyrics, light wood, and the lamp turned down to company.
+            After Hours stays the dark, lamp-lit room it always was.</p>
+          <p>The <b>turntable size button is gone</b> — the deck sits at the size it was designed for.</p>
+          <p>The <b>stack now clears each session</b>, so every launch starts with a fresh pile on the
+            table. Your <b>shelf stays full</b> — every album you've filed there is still standing.</p>
           <p class="whats-new-how"><span>Already have it?</span>Re-download with your same code and drag the
             new app over the old one — your activation, settings, and shelf are kept.</p>
         </div>
@@ -1555,8 +1586,9 @@
   var shelf=[11,10,9,8,7,6,5,4,3,2,1]; /* one sleeve per album, remembered in the app */
   var sleeved=false, liftAt=0, toastTimer=null;
   var moodMode='sync', moodCustom='#7a4a8a', moodLevel=1, lampOn=true, lampLevel=.85;
-  var animMode='word', typeTimer=null, volume=70, volTimer=null;
+  var roomMode='night', lyricCustom=false;
   var crackleOn=false, audioCtx=null, crackleGain=null;
+  var animMode='word', typeTimer=null, volume=70, volTimer=null;
 
   albums.slice(0,4).forEach(function(a,i){
     var b=document.createElement('button');
@@ -1630,18 +1662,31 @@
     titlePill.classList.add('show');
   }
   function hidePill(){ titlePill.classList.remove('show'); }
-  function shade(hex,f){
+  function channels(hex){
     var n=parseInt(hex.slice(1),16);
-    var r=Math.min(255,Math.round(((n>>16)&255)*f)),
-        g=Math.min(255,Math.round(((n>>8)&255)*f)),
-        b=Math.min(255,Math.round((n&255)*f));
-    return 'rgb('+r+','+g+','+b+')';
+    return [(n>>16)&255,(n>>8)&255,n&255];
   }
-  /* the Mood Light brightness scales the wall colour in both modes:
-     100% is the room as designed, 0% near-black, 150% full colour */
+  function shade(hex,f){
+    var c=channels(hex);
+    return 'rgb('+c.map(function(v){return Math.min(255,Math.round(v*f));}).join(',')+')';
+  }
+  function mix(hex,target,t){
+    var a=channels(hex), b=channels(target);
+    return 'rgb('+a.map(function(v,i){return Math.round(v+(b[i]-v)*t);}).join(',')+')';
+  }
+  /* After Hours: the Mood Light brightness scales the dark wall colour —
+     100% is the room as designed, 0% near-black, 150% full colour.
+     Listening Room: the same colour mixed most of the way to a pale
+     daylight wall, so the room is unmistakably bright and the Mood Light
+     reads as a tint in the sunlight rather than the light itself. */
   function applyWall(){
     var a=albums[current];
-    if(moodMode==='custom'){
+    var top=moodMode==='custom'?moodCustom:a.wall;
+    if(roomMode==='day'){
+      var t=.88-.22*Math.min(moodLevel,1.5)/1.5;
+      scene.style.setProperty('--wall',mix(top,'#f6ead0',t));
+      scene.style.setProperty('--wall2',mix(moodMode==='custom'?moodCustom:a.wall2,'#e0c69c',t-.08));
+    }else if(moodMode==='custom'){
       scene.style.setProperty('--wall',shade(moodCustom,.52*moodLevel));
       scene.style.setProperty('--wall2',shade(moodCustom,.2*moodLevel));
     }else{
@@ -2182,7 +2227,10 @@
   var roomName=document.getElementById('roomName');
   function setRoom(mode,announce){
     var day=mode==='day';
+    roomMode=mode;
     scene.classList.toggle('day',day);
+    applyWall();
+    if(!lyricCustom){ lyric.style.color=''; lyricNext.style.color=''; lyricNext.style.opacity=''; }
     roomName.textContent=day?'— Listening Room':'— After Hours';
     document.querySelectorAll('[data-room]').forEach(function(b){
       if(b.closest('.settings')) b.setAttribute('aria-pressed',b.getAttribute('data-room')===mode?'true':'false');
@@ -2190,7 +2238,7 @@
     document.querySelectorAll('[data-card]').forEach(function(c){
       c.classList.toggle('active',c.getAttribute('data-card')===mode);
     });
-    if(announce) showToast(day?'Listening Room — daytime bright':'After Hours — lamp-lit and dark');
+    if(announce) showToast(day?'Listening Room — bright daylight':'After Hours — dark and lamp-lit');
   }
   document.querySelectorAll('[data-room]').forEach(function(b){
     b.addEventListener('click',function(){
@@ -2247,6 +2295,7 @@
     e.target.setAttribute('aria-valuetext',pct+' percent');
   });
   document.getElementById('lyricColor').addEventListener('input',function(e){
+    lyricCustom=true;
     lyric.style.color=e.target.value;
     lyricNext.style.color=e.target.value;
     lyricNext.style.opacity=.42;
